@@ -1,5 +1,7 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.bukkit.event.entity.EntityRegainHealthEvent;
+import org.bukkit.Bukkit;
 import net.kyori.adventure.util.TriState;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -1082,6 +1084,87 @@ class LivingEntityMockTest
 	{
 		// Should not throw, just do nothing
 		assertDoesNotThrow(() -> livingEntity.setActiveItemRemainingTime(10));
+	}
+
+	@Test
+	void heal_AddsHealthAndCallsEvent()
+	{
+		livingEntity.setHealth(4);
+
+		livingEntity.heal(3, EntityRegainHealthEvent.RegainReason.MAGIC);
+
+		assertEquals(7, livingEntity.getHealth());
+		server.getPluginManager().assertEventFired(EntityRegainHealthEvent.class,
+				event -> event.getEntity() == livingEntity && event.getAmount() == 3
+						&& event.getRegainReason() == EntityRegainHealthEvent.RegainReason.MAGIC);
+	}
+
+	@Test
+	void heal_WithoutReason_UsesCustom()
+	{
+		livingEntity.setHealth(4);
+
+		livingEntity.heal(1);
+
+		server.getPluginManager().assertEventFired(EntityRegainHealthEvent.class,
+				event -> event.getRegainReason() == EntityRegainHealthEvent.RegainReason.CUSTOM);
+	}
+
+	@Test
+	void heal_DoesNotExceedMaxHealth()
+	{
+		livingEntity.setHealth(4);
+
+		livingEntity.heal(1000);
+
+		assertEquals(livingEntity.getMaxHealth(), livingEntity.getHealth());
+	}
+
+	@Test
+	void heal_CancelledEvent_KeepsHealth()
+	{
+		Bukkit.getPluginManager().registerEvents(new Listener()
+		{
+			@EventHandler
+			void onRegain(EntityRegainHealthEvent event)
+			{
+				event.setCancelled(true);
+			}
+		}, MockBukkit.createMockPlugin());
+		livingEntity.setHealth(4);
+
+		livingEntity.heal(3);
+
+		assertEquals(4, livingEntity.getHealth());
+	}
+
+	@Test
+	void heal_UsesAmountChangedByListener()
+	{
+		Bukkit.getPluginManager().registerEvents(new Listener()
+		{
+			@EventHandler
+			void onRegain(EntityRegainHealthEvent event)
+			{
+				event.setAmount(5);
+			}
+		}, MockBukkit.createMockPlugin());
+		livingEntity.setHealth(4);
+
+		livingEntity.heal(1);
+
+		assertEquals(9, livingEntity.getHealth());
+	}
+
+	@Test
+	void heal_DeadEntity_DoesNothing()
+	{
+		livingEntity.setHealth(0);
+
+		livingEntity.heal(5);
+
+		assertEquals(0, livingEntity.getHealth());
+		server.getPluginManager().assertEventNotFired(EntityRegainHealthEvent.class);
 	}
 
 }
