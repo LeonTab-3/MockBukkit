@@ -1,5 +1,6 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.bukkit.inventory.EquipmentSlot;
 import com.google.common.base.Preconditions;
 import org.bukkit.entity.AbstractHorse;
 import org.bukkit.entity.AnimalTamer;
@@ -195,6 +196,16 @@ public abstract class AbstractHorseMock extends AnimalsMock implements AbstractH
 	public void setEating(boolean eating)
 	{
 		this.isMouthOpen = eating;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		if (equipmentSlot == EquipmentSlot.SADDLE)
+		{
+			return !isDead() && isAdult() && isTamed();
+		}
+		return super.canUseEquipmentSlot(equipmentSlot);
 	}
 
 }

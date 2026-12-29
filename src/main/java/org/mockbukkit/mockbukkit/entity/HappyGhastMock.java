@@ -1,5 +1,6 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.HappyGhast;
 import org.jetbrains.annotations.NotNull;
@@ -30,6 +31,16 @@ public class HappyGhastMock extends AnimalsMock implements HappyGhast
 	public @NotNull EntityType getType()
 	{
 		return EntityType.HAPPY_GHAST;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		if (equipmentSlot == EquipmentSlot.BODY)
+		{
+			return !isDead() && isAdult();
+		}
+		return super.canUseEquipmentSlot(equipmentSlot);
 	}
 
 }

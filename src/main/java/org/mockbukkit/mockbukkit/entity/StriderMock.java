@@ -1,5 +1,6 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.bukkit.inventory.EquipmentSlot;
 import com.google.common.base.Preconditions;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -116,6 +117,16 @@ public class StriderMock extends AnimalsMock implements Strider
 	public @NotNull EntityType getType()
 	{
 		return EntityType.STRIDER;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		if (equipmentSlot == EquipmentSlot.SADDLE)
+		{
+			return !isDead() && isAdult();
+		}
+		return super.canUseEquipmentSlot(equipmentSlot);
 	}
 
 }

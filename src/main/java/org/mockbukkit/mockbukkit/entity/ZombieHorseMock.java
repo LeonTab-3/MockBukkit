@@ -1,5 +1,7 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import com.google.common.base.Preconditions;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.ZombieHorse;
@@ -38,6 +40,13 @@ public class ZombieHorseMock extends AbstractHorseMock implements ZombieHorse
 	public @NotNull EntityType getType()
 	{
 		return EntityType.ZOMBIE_HORSE;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		Preconditions.checkArgument(equipmentSlot != null, "EquipmentSlot cannot be null");
+		return true;
 	}
 
 }

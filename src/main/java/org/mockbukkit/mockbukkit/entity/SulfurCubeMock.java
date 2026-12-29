@@ -1,5 +1,7 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.jetbrains.annotations.NotNull;
+import org.bukkit.inventory.EquipmentSlot;
 import com.google.common.base.Preconditions;
 import com.google.gson.JsonObject;
 import org.bukkit.Material;
@@ -177,6 +179,16 @@ public class SulfurCubeMock extends AgeableMock implements SulfurCube
 			return new ArchetypeMock(key);
 		}
 
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		if (equipmentSlot == EquipmentSlot.BODY)
+		{
+			return !isDead() && isAdult();
+		}
+		return super.canUseEquipmentSlot(equipmentSlot);
 	}
 
 }

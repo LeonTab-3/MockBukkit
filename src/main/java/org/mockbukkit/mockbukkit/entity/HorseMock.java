@@ -1,5 +1,6 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.bukkit.inventory.EquipmentSlot;
 import com.google.common.base.Preconditions;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Horse;
@@ -95,6 +96,13 @@ public class HorseMock extends AbstractHorseMock implements Horse
 	public EntityType getType()
 	{
 		return EntityType.HORSE;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		Preconditions.checkArgument(equipmentSlot != null, "EquipmentSlot cannot be null");
+		return true;
 	}
 
 }

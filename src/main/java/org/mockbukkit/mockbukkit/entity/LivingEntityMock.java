@@ -1430,7 +1430,8 @@ public abstract class LivingEntityMock extends EntityMock implements LivingEntit
 	@Override
 	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
 	{
-		throw new UnimplementedOperationException();
+		Preconditions.checkArgument(equipmentSlot != null, "EquipmentSlot cannot be null");
+		return true;
 	}
 
 	@Override

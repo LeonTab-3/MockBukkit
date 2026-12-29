@@ -1,5 +1,6 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.bukkit.inventory.EquipmentSlot;
 import com.google.common.base.Preconditions;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.entity.EntityType;
@@ -203,6 +204,13 @@ public class LlamaMock extends ChestedHorseMock implements Llama, MockRangedEnti
 	public @NotNull EntityType getType()
 	{
 		return EntityType.LLAMA;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		Preconditions.checkArgument(equipmentSlot != null, "EquipmentSlot cannot be null");
+		return true;
 	}
 
 }

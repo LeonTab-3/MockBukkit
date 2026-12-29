@@ -1,5 +1,7 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.jetbrains.annotations.NotNull;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.entity.AbstractNautilus;
 import org.bukkit.entity.AnimalTamer;
 import org.bukkit.inventory.ArmoredSaddledMountInventory;
@@ -61,6 +63,16 @@ public class AbstractNautilusMock extends AnimalsMock implements AbstractNautilu
 	public void setOwner(@Nullable AnimalTamer tamer)
 	{
 		this.owner = tamer;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		if (equipmentSlot == EquipmentSlot.SADDLE || equipmentSlot == EquipmentSlot.BODY)
+		{
+			return !isDead() && isAdult() && isTamed();
+		}
+		return super.canUseEquipmentSlot(equipmentSlot);
 	}
 
 }

@@ -493,4 +493,10 @@ public class ArmorStandMock extends LivingEntityMock implements ArmorStand
 		);
 	}
 
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		return equipmentSlot != EquipmentSlot.BODY && equipmentSlot != EquipmentSlot.SADDLE && !isSlotDisabled(equipmentSlot);
+	}
+
 }

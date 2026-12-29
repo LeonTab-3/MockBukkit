@@ -1,5 +1,6 @@
 package org.mockbukkit.mockbukkit.entity;
 
+import org.bukkit.inventory.EquipmentSlot;
 import com.google.common.base.Preconditions;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
@@ -115,6 +116,16 @@ public class PigMock extends AnimalsMock implements Pig
 	{
 		Preconditions.checkArgument(variant != null, "Variant cannot be null");
 		this.soundVariant = variant;
+	}
+
+	@Override
+	public boolean canUseEquipmentSlot(@NotNull EquipmentSlot equipmentSlot)
+	{
+		if (equipmentSlot == EquipmentSlot.SADDLE)
+		{
+			return !isDead() && isAdult();
+		}
+		return super.canUseEquipmentSlot(equipmentSlot);
 	}
 
 }
